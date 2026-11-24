@@ -1,0 +1,637 @@
+
+/* =====================================
+   1. GOOGLE FONTS AND ICON LIBRARY
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap');
+
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
+
+
+/* =====================================
+   2. GENERAL STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #a5208f;
+    color: #263247;
+    line-height: 1.7;
+}
+
+/* Main headings */
+h1, h2, h3 {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* =====================================
+   3. HEADER
+===================================== */
+
+.header {
+    background: linear-gradient(to right, #0dd42b, #0a9cc8);
+    color: rgb(231, 19, 19);
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.header p {
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+/* =====================================
+   4. NAVIGATION BAR
+===================================== */
+
+.navbar {
+    background-color: #73e20ce1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Navigation links */
+.navbar a {
+    color: rgb(196, 6, 6);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+/* Unvisited links */
+a:link {
+    color: #0083b0;
+}
+
+/* Visited links */
+a:visited {
+    color: #6654a3;
+}
+
+/* Hover links */
+.navbar a:hover {
+    color: #00d4ff;
+}
+
+/* Active links */
+.navbar a:active {
+    color: #ffca3a;
+}
+
+/* Current page */
+.navbar a.active {
+    color: #00d4ff;
+}
+
+/* =====================================
+   5. HERO SECTION
+===================================== */
+
+.hero {
+    min-height: 430px;
+    background-image:
+        linear-gradient(
+            rgba(20, 33, 61, 0.82),
+            rgba(20, 33, 61, 0.82)
+        ),
+        url("images/coding.jpg");
+
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    color: rgb(155, 12, 12);
+    padding: 40px 20px;
+
+    position: relative;
+}
+
+/* Floating badge */
+.hero::after {
+    content: "CODE • CREATE • INNOVATE";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #00b4db;
+    color: rgb(178, 211, 124);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    z-index: 2;
+}
+
+.hero-content {
+    max-width: 750px;
+    position: relative;
+    z-index: 3;
+    animation: slideDown 1s ease;
+}
+
+.hero h2 {
+    font-size: 42px;
+    line-height: 1.3;
+    margin: 15px 0;
+}
+
+.small-title {
+    display: inline;
+    color: #00d4ff;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* =====================================
+   6. BUTTONS
+===================================== */
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(to right, #00b4db, #0083b0);
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    margin-top: 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn:link,
+.btn:visited {
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 8px 20px rgba(0, 180, 219, 0.3);
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* =====================================
+   7. INTRODUCTION SECTION
+===================================== */
+
+.introduction {
+    text-align: center;
+    padding: 70px 20px;
+    background-color: white;
+}
+
+.introduction h2 {
+    color: #14213d;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.introduction p {
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.9;
+}
+
+/* Text link */
+.text-link {
+    display: inline-block;
+    margin-top: 20px;
+    font-weight: 700;
+}
+
+/* =====================================
+   8. FEATURE CARDS - FLEXBOX
+===================================== */
+
+.features {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.features h2 {
+    margin-bottom: 30px;
+    color: #14213d;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.feature-card {
+    background-color: white;
+    width: 300px;
+    min-height: 190px;
+    padding: 25px;
+    margin: 5px;
+    border: 1px solid #dce4f0;
+    outline: 2px solid transparent;
+    border-radius: 12px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.feature-card h3 {
+    color: #0083b0;
+    margin-bottom: 12px;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(20, 33, 61, 0.12);
+    outline-color: #00b4db;
+}
+
+/* =====================================
+   9. MY GOAL SECTION
+===================================== */
+
+.my-goal {
+    background: linear-gradient(to right, #14213d, #274c77);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.my-goal h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.my-goal p {
+    max-width: 750px;
+    margin: auto;
+}
+
+/* =====================================
+   10. ABOUT PAGE
+===================================== */
+
+.content-section {
+    background-color: white;
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(20, 33, 61, 0.06);
+}
+
+.content-section h2 {
+    color: #14213d;
+    margin-bottom: 20px;
+}
+
+.content-section p {
+    text-align: justify;
+}
+
+.content-image {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 20px auto;
+}
+
+/* Lists */
+.my-list {
+    padding-left: 30px;
+}
+
+.my-list li {
+    padding: 7px;
+}
+
+/* Style alternate list items */
+.my-list li:nth-child(even) {
+    background-color: #eef7fb;
+}
+
+/* =====================================
+   11. TABLE
+===================================== */
+
+.skills-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.skills-table th,
+.skills-table td {
+    border: 1px solid #d0d9e5;
+    padding: 13px;
+}
+
+.skills-table th {
+    background-color: #143d1b;
+    color: white;
+}
+
+.skills-table tr:nth-child(even) {
+    background-color: #158215;
+}
+
+.skills-table tr:hover {
+    background-color: #dffad8;
+}
+
+/* =====================================
+   12. GALLERY - CSS GRID
+===================================== */
+
+.gallery-section {
+    padding: 50px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.gallery-card {
+    background-color: rgb(209, 18, 18);
+    padding: 15px;
+    border: 1px solid #195e21;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.gallery-card::before {
+    content: "MY PASSION";
+    display: inline-block;
+    background-color: #0083b0;
+    color: rgb(192, 64, 64);
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.gallery-card h3 {
+    color: #18439f;
+    margin-top: 12px;
+}
+
+.gallery-card:hover {
+    transform: scale(1.04);
+}
+
+/* =====================================
+   13. CONTACT FORM
+===================================== */
+
+.contact-section {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.contact-section h2 {
+    color: #14213d;
+    margin-bottom: 15px;
+}
+
+.contact-form {
+    background-color: white;
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(20, 33, 61, 0.08);
+    text-align: left;
+}
+
+.contact-form label,
+.form-label {
+    display: block;
+    font-weight: 600;
+    margin: 15px 0 8px;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="number"],
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    margin-bottom: 12px;
+    outline: none;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #0083b0;
+    outline: 2px solid #b8eaf5;
+    box-shadow: 0 0 8px rgba(0, 131, 176, 0.15);
+}
+
+.contact-form input[type="radio"],
+.contact-form input[type="checkbox"] {
+    margin-right: 8px;
+    accent-color: #0083b0;
+}
+
+.contact-form input[type="range"] {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+    accent-color: #0083b0;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+/* Submit button */
+.submit-btn {
+    display: inline-block;
+    background: linear-gradient(to right, #00b4db, #0083b0);
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    margin-top: 15px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: scale(1.05);
+}
+
+/* =====================================
+   14. FOOTER
+===================================== */
+
+.footer {
+    background-color: #14213d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.footer a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #00d4ff;
+}
+
+/* =====================================
+   15. ANIMATION
+===================================== */
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   16. TABLET RESPONSIVENESS
+===================================== */
+
+@media screen and (max-width: 1024px) {
+
+    .hero h2 {
+        font-size: 34px;
+    }
+
+    .feature-container {
+        flex-wrap: wrap;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-section {
+        margin: 25px;
+    }
+
+}
+
+/* =====================================
+   17. MOBILE RESPONSIVENESS
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero {
+        min-height: 350px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+
+    .hero::after {
+        display: none;
+    }
+
+    .feature-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .feature-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-section {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    .contact-section {
+        margin: 15px;
+        padding: 15px;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+
+    .skills-table th,
+    .skills-table td {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+}
